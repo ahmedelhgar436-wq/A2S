@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  KOVA design tokens
+  Light: warm off-white paper, near-black ink, single desaturated warm-grey (smoke) for secondary text.
+  Dark: inverted — graphite surface, paper-white ink. No hue accent; the brand stays strictly grayscale
+  so contrast and typography carry the "luxury" feeling rather than color.
+*/
+@layer base {
+  :root {
+    --paper: 48 20% 97%;      /* #FAF9F5 warm off-white */
+    --ink: 0 0% 5%;           /* #0D0D0D near black */
+    --graphite: 0 0% 9%;
+    --smoke: 40 6% 46%;       /* warm grey for muted copy */
+    --line: 40 12% 88%;       /* hairline dividers */
+    --surface: 48 20% 99%;
+    --accent: 0 0% 5%;        /* accent = ink itself, used for CTAs/underlines */
+    --radius: 0px;
+  }
+
+  .dark {
+    --paper: 0 0% 6%;
+    --ink: 48 20% 97%;
+    --graphite: 0 0% 10%;
+    --smoke: 40 6% 60%;
+    --line: 0 0% 18%;
+    --surface: 0 0% 9%;
+    --accent: 48 20% 97%;
+  }
+
+  * {
+    border-color: hsl(var(--line));
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: hsl(var(--paper));
+    color: hsl(var(--ink));
+    font-feature-settings: "ss01", "ss02";
+  }
+
+  ::selection {
+    background: hsl(var(--ink));
+    color: hsl(var(--paper));
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--ink));
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply font-body text-[11px] tracking-widest2 uppercase text-smoke;
+  }
+
+  .hairline {
+    @apply border-t border-line;
+  }
+
+  .btn-ink {
+    @apply inline-flex items-center justify-center gap-2 bg-ink text-paper px-8 py-4 text-[13px] tracking-widest2 uppercase font-body transition-all duration-500 ease-signature hover:opacity-80;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 border border-ink text-ink px-8 py-4 text-[13px] tracking-widest2 uppercase font-body transition-all duration-500 ease-signature hover:bg-ink hover:text-paper;
+  }
+
+  .glass {
+    background: hsl(var(--surface) / 0.6);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+  }
+
+  .underline-reveal {
+    @apply relative;
+  }
+  .underline-reveal::after {
+    content: "";
+    @apply absolute left-0 -bottom-1 h-px w-0 bg-ink transition-all duration-500 ease-signature;
+  }
+  .underline-reveal:hover::after {
+    @apply w-full;
+  }
+
+  .input {
+    @apply w-full border border-line bg-transparent px-3 py-2.5 text-sm focus:outline-none focus:border-ink;
+  }
+}
