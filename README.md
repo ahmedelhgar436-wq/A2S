@@ -1,10 +1,10 @@
-# KOVA — Premium Streetwear Storefront
+# A2S — Premium Streetwear Storefront
 
 An original minimal-luxury fashion e-commerce brand and Next.js 15 codebase. Nothing here is copied from any existing brand's logo, layout, or assets — the identity below was designed from scratch for this brief.
 
 ## Brand system
 
-- **Name**: KOVA. Tagline: *"Form over noise."*
+- **Name**: A2S. Tagline: *"Form over noise."*
 - **Palette**: strictly grayscale — warm off-white paper (`#FAF9F5`), near-black ink (`#0D0D0D`), a single warm-grey "smoke" for secondary text. No accent hue; contrast and typography carry the luxury feel instead of color.
 - **Type**: **Fraunces** (a characterful serif, used italic for editorial headlines) paired with **Inter** for body copy and UI — an editorial-fashion pairing rather than the generic sans/sans AI default.
 - **Signature details**: hairline dividers, uppercase tracked-out eyebrows, underline-reveal link hovers, glassmorphic nav on scroll, image-swap product cards, magnifier-style product zoom.
